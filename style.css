@@ -1,0 +1,49 @@
+html{background:#120b19;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0}
+:root,[data-theme=a]{--ink:#120b19;--acc:#df9a2e;--lt:#eeebf0;--line:#4d3c58;--g:#c3b8ca;--gd:#5f5268}
+[data-motion=on] .i-play,[data-motion=off] .i-pause{display:none}
+.btn{transition:opacity .2s,transform .3s}.btn:hover{opacity:.86;transform:translateY(-2px)}
+.btn:focus-visible,.row:focus-visible,.lnk:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+.lnk:hover{text-decoration:underline;text-underline-offset:7px}
+.art img{scale:1.07;transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}.art:hover img{scale:1.11}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,1.8vw,26px)}
+.g12>.tile{grid-column:var(--c);grid-row:var(--r)}
+.wash,.fl1,.fl2,.spin{will-change:transform}
+.sq{position:relative;aspect-ratio:1;overflow:clip;border-radius:14px;isolation:isolate}
+.scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:inherit}.scr::-webkit-scrollbar{display:none}
+.scr:focus-visible{outline:3px solid var(--acc);outline-offset:-4px}
+.snap{scroll-snap-type:y mandatory}.slide{position:relative;height:100%;box-sizing:border-box;padding-top:30px;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}.slide>:last-child{width:100%}
+.cue{position:sticky;bottom:16px;z-index:3;display:flex;align-items:center;gap:6px;width:max-content;height:34px;margin:-50px auto 16px;padding:0 14px;border-radius:17px;background:var(--ink);color:#fff;font:600 13px 'Instrument Sans',sans-serif;pointer-events:none}
+.door{position:absolute;right:clamp(8px,2vw,30px);top:-2vw;width:min(37vw,500px)}
+.g12{--bar:1280/470}.dC{aspect-ratio:1.8!important}.dG{aspect-ratio:1.7!important}
+@media (max-width:699px){.door{position:relative;right:auto;top:auto;width:100%;margin-top:26px}.crs{display:none}.dA{right:-182px!important;top:-80px!important}#works .dA{top:0!important;right:-150px!important}#studio .dA{right:-196px!important;top:-90px!important}#drawing .dA{top:-120px!important}.dG{aspect-ratio:1.15!important;top:0!important}.tabs>button{flex-basis:44%!important}.dC{aspect-ratio:.82!important;width:126vw!important;margin-left:-63vw!important;top:-10px!important}.g12{grid-auto-flow:dense;--bar:4/3}.phones>:nth-child(2){order:-1;width:74%;justify-self:center}.g12{grid-template-columns:repeat(2,minmax(0,1fr))}.g12>.tile{grid-column:var(--p);grid-row:auto}}
+.ln{display:block;overflow:hidden;padding:.06em .06em .2em;margin:-.06em -.06em -.2em}.up{display:block}
+@media (prefers-reduced-motion:no-preference){
+.up{animation:up 1.3s .5s cubic-bezier(.16,1,.3,1) backwards}.u2{animation-delay:.68s}
+.late{animation:late 1s 1.25s ease-out backwards}
+.rail{animation:rail 60s linear infinite}
+.w1{animation:w1 19s ease-in-out infinite alternate}.w2{animation:w2 23s ease-in-out infinite alternate}.spin{animation:spin 40s linear infinite}
+.fl1{animation:fl1 17s ease-in-out infinite alternate}.fl2{animation:fl2 21s ease-in-out infinite alternate}
+[data-motion=off] :is(.rail,.wash,.spin,.fl1,.fl2){animation-play-state:paused}
+@supports (animation-timeline:view()){
+.cue{animation:gone linear both;animation-timeline:scroll(nearest);animation-range:0px 90px}
+.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0px entry 240px}
+.art{animation:wipe linear both;animation-timeline:view();animation-range:entry 0px entry 380px}
+.art img{animation:drift linear both;animation-timeline:view();animation-range:cover}
+.pat{animation:slide linear both;animation-timeline:view();animation-range:cover}
+}}
+@keyframes up{from{transform:translateY(125%)}}
+@keyframes late{from{opacity:0;transform:translateY(18px)}}
+@keyframes w1{from{transform:translate(-5%,-4%) scale(1)}to{transform:translate(9%,7%) scale(1.14)}}
+@keyframes w2{from{transform:translate(6%,5%) scale(1.12)}to{transform:translate(-9%,-7%) scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fl1{from{transform:translate(0,-1.2vw) rotate(-2.5deg)}to{transform:translate(-1.6vw,1.6vw) rotate(3deg)}}
+@keyframes fl2{from{transform:translate(0,1.4vw) rotate(2.5deg)}to{transform:translate(1.8vw,-1.4vw) rotate(-3deg)}}
+@keyframes gone{to{opacity:0;transform:translateY(12px)}}
+@keyframes slide{from{transform:translateY(-6%)}to{transform:translateY(6%)}}
+@keyframes rail{to{transform:translateX(-50%)}}
+@keyframes rise{from{transform:translateY(44px);clip-path:inset(0 0 100% 0)}to{transform:none;clip-path:inset(-20% -5% -30% -5%)}}
+@keyframes wipe{from{clip-path:inset(38% 14% 0 14%)}to{clip-path:inset(0)}}
+@keyframes drift{from{translate:0 -3.2%}to{translate:0 3.2%}}
+@media (prefers-reduced-motion:reduce){.btn,.art img{transition:none}}
